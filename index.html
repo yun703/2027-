@@ -63,69 +63,18 @@
       border: 1px solid rgba(140, 98, 57, 0.22);
     }
 
-    /* 圖片放置框容器樣式 */
-    .photo-slot {
+    /* 純淨對外照片容器：僅呈現裁切填滿的圖片，無任何覆蓋層或提示框 */
+    .photo-frame {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(243, 237, 224, 0.9), rgba(251, 248, 241, 0.95));
-      border: 1.5px dashed rgba(140, 98, 57, 0.35);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      background-color: #F3EDE0;
     }
 
-    .photo-slot:hover {
-      border-color: rgba(62, 92, 74, 0.65);
-    }
-
-    .photo-slot img.uploaded-preview {
-      position: absolute;
-      inset: 0;
+    .photo-frame img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 10;
-    }
-
-    .photo-slot img.default-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 5;
-    }
-
-    .photo-slot-overlay {
-      position: relative;
-      z-index: 20;
-      background: rgba(251, 248, 241, 0.88);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(140, 98, 57, 0.22);
-      border-radius: 1rem;
-      padding: 0.65rem 0.9rem;
-      max-width: 92%;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .photo-slot.has-loaded-photo:not(:hover) .photo-slot-overlay {
-      opacity: 0;
-      transform: translateY(4px);
-      pointer-events: none;
-    }
-
-    .photo-slot.has-loaded-photo:hover .photo-slot-overlay {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    /* 手機觸控裝置上照片載入後仍可輕觸叫出操作列，避免 hover 失效 */
-    @media (hover: none) {
-      .photo-slot.has-loaded-photo:not(:hover) .photo-slot-overlay {
-        opacity: 0.92;
-        transform: translateY(0);
-        pointer-events: auto;
-        padding: 0.45rem 0.7rem;
-      }
     }
 
     /* 彈窗淡入動畫 */
@@ -197,25 +146,6 @@
             onclick="toggleMobileMenu()"
             class="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink hover:bg-paperWarm border border-herb/20 cursor-pointer"
           >
-            <span>立即報名</span>
-          </a>
-          <button
-            type="button"
-            onclick="openModal('register')"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paperWarm hover:bg-herb/15 text-ink border border-herb/25 text-xs sm:text-sm font-medium transition-all cursor-pointer"
-          >
-            <span>報名與匯款步驟</span>
-          </button>
-
-          <!-- 手機版選單切換按鈕 -->
-          <button
-            id="mobileMenuBtn"
-            type="button"
-            aria-label="開啟或關閉選單"
-            aria-expanded="false"
-            onclick="toggleMobileMenu()"
-            class="md:hidden p-2.5 rounded-xl text-ink hover:bg-paperWarm border border-herb/20 cursor-pointer"
-          >
             <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -234,13 +164,13 @@
         <a href="#registration" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paperWarm">報名匯款</a>
         <div class="pt-2 flex flex-col gap-2 px-2">
           <a
-            href="https://docs.google.com/forms/d/1yxjB_naMtYRC5H-QZkSSt5U8tOoaJEnTzB7capl-CA8/preview"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfNxWcqO-PA4TW0HWbkU77GXY0qQy4h9-EaRNFSNk0JwZmadA/viewform?usp=dialog"
             target="_blank"
             rel="noopener noreferrer"
             onclick="closeMobileMenu()"
             class="w-full py-2.5 px-3 rounded-xl bg-moss text-paper text-sm font-semibold text-center"
           >
-            立即報名（開啟表單）
+            立即報名
           </a>
           <div class="flex gap-2">
             <button
@@ -272,41 +202,13 @@
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="rounded-3xl bg-paper/95 waldorf-border shadow-soft p-6 sm:p-10 lg:p-14">
-        <!-- 主視覺橫幅圖片放置區（16:9 寬景） -->
+        <!-- 主視覺橫幅圖片（1. hero-banner.jpg） -->
         <div class="mb-8">
-          <div
-            data-slot-id="hero-banner"
-            data-default-src="hero-banner.jpg"
-            class="photo-slot aspect-video sm:aspect-[21/9] w-full rounded-2xl flex flex-col items-center justify-center p-5 text-center"
-          >
+          <div class="photo-frame aspect-video sm:aspect-[21/9] w-full rounded-2xl">
             <img
               src="hero-banner.jpg"
-              alt="冬日山海行主視覺橫幅（hero-banner.jpg）"
-              class="default-photo"
-              onload="handleSlotImageLoad(this, 'hero-banner')"
-              onerror="handleSlotImageError(this, 'hero-banner')"
+              alt="冬日山海行主視覺"
             />
-            <div class="photo-slot-overlay flex flex-col items-center justify-center">
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-moss/15 text-mossDark mb-1.5">
-                主視覺橫幅・檔名：<code class="ml-1 font-mono">hero-banner.jpg</code>（建議 16:9 / 21:9）
-              </span>
-              <p class="text-xs sm:text-sm font-bold text-ink">
-                花蓮太平洋海岸、溪口馬匹或農場香草陽光畫面（請與 index.html 放於同層資料夾）
-              </p>
-              <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
-                <label class="px-3.5 py-1.5 rounded-xl bg-moss hover:bg-mossDark text-paper text-xs font-semibold cursor-pointer shadow-xs transition-colors">
-                  選擇本機圖片預覽
-                  <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hero-banner')" />
-                </label>
-                <button
-                  type="button"
-                  onclick="clearSlotImage('hero-banner')"
-                  class="px-3 py-1.5 rounded-xl bg-paper hover:bg-paperWarm text-inkMuted border border-herb/25 text-xs font-medium cursor-pointer transition-colors"
-                >
-                  清除預覽
-                </button>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -404,34 +306,11 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- 亮點 1：保留 - 與動物做朋友 -->
+        <!-- 亮點 01：與動物做朋友（2. animal-friend.JPG） -->
         <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
           <div>
-            <div
-              data-slot-id="hl-1"
-              data-default-src="animal-friend.JPG"
-              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
-            >
-              <img
-                src="animal-friend.JPG"
-                alt="與動物做朋友（animal-friend.JPG）"
-                class="default-photo"
-                onload="handleSlotImageLoad(this, 'hl-1')"
-                onerror="handleSlotImageError(this, 'hl-1')"
-              />
-              <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-herb/15 text-herb mb-1">
-                  檔名：<code class="font-mono">animal-friend.JPG</code>（4:3）
-                </span>
-                <p class="text-xs font-semibold text-ink">🐴 馬廄照護、刷毛與馬場動物</p>
-                <div class="mt-2 flex items-center gap-1.5">
-                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
-                    預覽照片
-                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-1')" />
-                  </label>
-                  <button type="button" onclick="clearSlotImage('hl-1')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
-                </div>
-              </div>
+            <div class="photo-frame aspect-[4/3] w-full rounded-2xl mb-4">
+              <img src="animal-friend.JPG" alt="與動物做朋友" />
             </div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-herb/15 text-herb flex items-center justify-center text-2xl" aria-hidden="true">🐴</span>
@@ -449,34 +328,11 @@
           </div>
         </article>
 
-        <!-- 亮點 2：保留 - 海濱健走探險 -->
+        <!-- 亮點 02：海濱健走探險（3. ocean.jpg） -->
         <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
           <div>
-            <div
-              data-slot-id="hl-2"
-              data-default-src="ocean.jpg"
-              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
-            >
-              <img
-                src="ocean.jpg"
-                alt="海濱健走探險（ocean.jpg）"
-                class="default-photo"
-                onload="handleSlotImageLoad(this, 'hl-2')"
-                onerror="handleSlotImageError(this, 'hl-2')"
-              />
-              <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ocean/15 text-ocean mb-1">
-                  檔名：<code class="font-mono">ocean.jpg</code>（4:3）
-                </span>
-                <p class="text-xs font-semibold text-ink">🌊 在花蓮海濱長距離健行、寄居蟹與漂流木</p>
-                <div class="mt-2 flex items-center gap-1.5">
-                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
-                    預覽照片
-                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-2')" />
-                  </label>
-                  <button type="button" onclick="clearSlotImage('hl-2')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
-                </div>
-              </div>
+            <div class="photo-frame aspect-[4/3] w-full rounded-2xl mb-4">
+              <img src="ocean.jpg" alt="海濱健走探險" />
             </div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-ocean/15 text-ocean flex items-center justify-center text-2xl" aria-hidden="true">🌊</span>
@@ -494,34 +350,11 @@
           </div>
         </article>
 
-        <!-- 亮點 3：保留 - 美菊奶奶農場的豐收與手作 -->
+        <!-- 亮點 03：美菊奶奶農場的豐收與手作（4. farm.jpg） -->
         <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
           <div>
-            <div
-              data-slot-id="hl-3"
-              data-default-src="farm.jpg"
-              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
-            >
-              <img
-                src="farm.jpg"
-                alt="美菊奶奶農場的豐收與手作（farm.jpg）"
-                class="default-photo"
-                onload="handleSlotImageLoad(this, 'hl-3')"
-                onerror="handleSlotImageError(this, 'hl-3')"
-              />
-              <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-moss/15 text-moss mb-1">
-                  檔名：<code class="font-mono">farm.jpg</code>（4:3）
-                </span>
-                <p class="text-xs font-semibold text-ink">🌾 美菊奶奶農場採收、香草與螺旋花園</p>
-                <div class="mt-2 flex items-center gap-1.5">
-                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
-                    預覽照片
-                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-3')" />
-                  </label>
-                  <button type="button" onclick="clearSlotImage('hl-3')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
-                </div>
-              </div>
+            <div class="photo-frame aspect-[4/3] w-full rounded-2xl mb-4">
+              <img src="farm.jpg" alt="美菊奶奶農場的豐收與手作" />
             </div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-moss/15 text-moss flex items-center justify-center text-2xl" aria-hidden="true">🌾</span>
@@ -539,34 +372,11 @@
           </div>
         </article>
 
-        <!-- 亮點 4：夜間營火 -->
+        <!-- 亮點 04：夜間營火（5. campfire2.jpg） -->
         <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
           <div>
-            <div
-              data-slot-id="hl-campfire-prep"
-              data-default-src="campfire2.jpg"
-              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
-            >
-              <img
-                src="campfire2.jpg"
-                alt="夜間營火（campfire2.jpg）"
-                class="default-photo"
-                onload="handleSlotImageLoad(this, 'hl-campfire-prep')"
-                onerror="handleSlotImageError(this, 'hl-campfire-prep')"
-              />
-              <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-herb/15 text-herb mb-1">
-                  檔名：<code class="font-mono">campfire2.jpg</code>（4:3）
-                </span>
-                <p class="text-xs font-semibold text-ink">🔥 夜間營火、燒烤與夜色陪伴畫面</p>
-                <div class="mt-2 flex items-center gap-1.5">
-                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
-                    預覽照片
-                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-campfire-prep')" />
-                  </label>
-                  <button type="button" onclick="clearSlotImage('hl-campfire-prep')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
-                </div>
-              </div>
+            <div class="photo-frame aspect-[4/3] w-full rounded-2xl mb-4">
+              <img src="campfire2.jpg" alt="夜間營火" />
             </div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-herb/15 text-herb flex items-center justify-center text-2xl" aria-hidden="true">🔥</span>
@@ -584,34 +394,11 @@
           </div>
         </article>
 
-        <!-- 亮點 5：保留 - 孩子們快樂遊戲 -->
+        <!-- 亮點 05：孩子們快樂遊戲（6. play-around.jpg） -->
         <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
           <div>
-            <div
-              data-slot-id="hl-happy-play"
-              data-default-src="play-around.jpg"
-              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
-            >
-              <img
-                src="play-around.jpg"
-                alt="孩子們快樂遊戲（play-around.jpg）"
-                class="default-photo"
-                onload="handleSlotImageLoad(this, 'hl-happy-play')"
-                onerror="handleSlotImageError(this, 'hl-happy-play')"
-              />
-              <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-moss/15 text-mossDark mb-1">
-                  檔名：<code class="font-mono">play-around.jpg</code>（4:3）
-                </span>
-                <p class="text-xs font-semibold text-ink">🎈 孩子們在戶外奔跑、互動與快樂遊戲畫面</p>
-                <div class="mt-2 flex items-center gap-1.5">
-                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
-                    預覽照片
-                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-happy-play')" />
-                  </label>
-                  <button type="button" onclick="clearSlotImage('hl-happy-play')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
-                </div>
-              </div>
+            <div class="photo-frame aspect-[4/3] w-full rounded-2xl mb-4">
+              <img src="play-around.jpg" alt="孩子們快樂遊戲" />
             </div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-herb/15 text-herb flex items-center justify-center text-2xl" aria-hidden="true">🎈</span>
@@ -629,34 +416,11 @@
           </div>
         </article>
 
-        <!-- 亮點 6：華德福教育精神 -->
+        <!-- 亮點 06：華德福教育精神（7. in-the-field.jpg） -->
         <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
           <div>
-            <div
-              data-slot-id="hl-organic-field"
-              data-default-src="in-the-field.jpg"
-              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
-            >
-              <img
-                src="in-the-field.jpg"
-                alt="華德福教育精神（in-the-field.jpg）"
-                class="default-photo"
-                onload="handleSlotImageLoad(this, 'hl-organic-field')"
-                onerror="handleSlotImageError(this, 'hl-organic-field')"
-              />
-              <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-moss/15 text-mossDark mb-1">
-                  檔名：<code class="font-mono">in-the-field.jpg</code>（4:3）
-                </span>
-                <p class="text-xs font-semibold text-ink">🍃 華德福教育精神：真實勞動、多感官體驗與自在玩樂</p>
-                <div class="mt-2 flex items-center gap-1.5">
-                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
-                    預覽照片
-                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-organic-field')" />
-                  </label>
-                  <button type="button" onclick="clearSlotImage('hl-organic-field')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
-                </div>
-              </div>
+            <div class="photo-frame aspect-[4/3] w-full rounded-2xl mb-4">
+              <img src="in-the-field.jpg" alt="華德福教育精神" />
             </div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-12 h-12 rounded-2xl bg-moss/15 text-moss flex items-center justify-center text-2xl" aria-hidden="true">🍃</span>
@@ -698,7 +462,7 @@
           </p>
         </div>
 
-        <!-- 視圖切換模式：分頁聚焦 / 全部展開 -->
+        <!-- 視圖切換模式：六項卡片全覽 / 分頁聚焦檢視 -->
         <div class="inline-flex rounded-2xl bg-paper p-1 border border-herb/20 self-start">
           <button
             id="modeAllBtn"
@@ -782,7 +546,7 @@
         <!-- 由 JavaScript 動態渲染目前選中的體驗內容 -->
       </div>
 
-      <!-- 六項卡片全覽區（切換至全覽或方便隨時查看時顯示） -->
+      <!-- 六項卡片全覽區（預設顯示） -->
       <div id="experienceAllGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
         <!-- 由 JavaScript 動態渲染全部 6 張體驗卡片 -->
       </div>
@@ -875,34 +639,9 @@
                 </span>
               </div>
 
-              <!-- 場域與活動空間照片放置區（16:9） -->
-              <div
-                data-slot-id="venues-gallery"
-                data-default-src="classroom4.jpg"
-                class="photo-slot aspect-video w-full rounded-2xl flex flex-col items-center justify-center p-4 text-center"
-              >
-                <img
-                  src="classroom4.jpg"
-                  alt="主要場域空間照片（classroom4.jpg）"
-                  class="default-photo"
-                  onload="handleSlotImageLoad(this, 'venues-gallery')"
-                  onerror="handleSlotImageError(this, 'venues-gallery')"
-                />
-                <div class="photo-slot-overlay flex flex-col items-center justify-center">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ocean/15 text-ocean mb-1">
-                    主要場域・檔名：<code class="font-mono">classroom4.jpg</code>（16:9）
-                  </span>
-                  <p class="text-xs sm:text-sm font-semibold text-ink">
-                    溪口馬場、花蓮海濱、美菊農場或光小孩幼兒共學基地空間照
-                  </p>
-                  <div class="mt-2 flex items-center gap-2">
-                    <label class="px-3 py-1 rounded-xl bg-moss text-paper text-xs font-semibold cursor-pointer">
-                      選擇本機圖片預覽
-                      <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'venues-gallery')" />
-                    </label>
-                    <button type="button" onclick="clearSlotImage('venues-gallery')" class="px-2.5 py-1 rounded-xl bg-paper text-inkMuted border border-herb/25 text-xs cursor-pointer">清除預覽</button>
-                  </div>
-                </div>
+              <!-- 主要場域照片（14. classroom4.jpg） -->
+              <div class="photo-frame aspect-video w-full rounded-2xl">
+                <img src="classroom4.jpg" alt="主要場域空間" />
               </div>
             </div>
           </div>
@@ -1319,14 +1058,12 @@
   <script>
     /**
      * 六項詳細體驗資料
-     * 完整收錄溪口馬場體驗、鹽寮海濱健走探險、農場體驗、藝術課程、營火之夜、晚餐自煮自食鍛鍊
+     * 包含場域照片檔名（區分大小寫）與完整文案
      */
     const EXPERIENCES = [
       {
         id: 'horse-farm',
-        slotId: 'exp-horse-farm',
-        defaultSrc: 'animal-friends.JPG',
-        photoHint: '場域體驗 01 溪口馬場體驗（檔名：animal-friends.JPG）',
+        src: 'animal-friends.JPG',
         badge: '場域體驗 01',
         icon: '🐴',
         title: '溪口馬場體驗',
@@ -1337,9 +1074,7 @@
       },
       {
         id: 'coast-hike',
-        slotId: 'exp-coast-hike',
-        defaultSrc: 'ocean2.jpg',
-        photoHint: '海岸探險 02 鹽寮海濱健走探險（檔名：ocean2.jpg）',
+        src: 'ocean2.jpg',
         badge: '海岸探險 02',
         icon: '🌊',
         title: '鹽寮海濱健走探險',
@@ -1350,9 +1085,7 @@
       },
       {
         id: 'grandma-farm',
-        slotId: 'exp-grandma-farm',
-        defaultSrc: 'farm2.jpg',
-        photoHint: '土地手作 03 農場體驗（檔名：farm2.jpg）',
+        src: 'farm2.jpg',
         badge: '土地手作 03',
         icon: '🌾',
         title: '農場體驗',
@@ -1366,9 +1099,7 @@
       },
       {
         id: 'art-class',
-        slotId: 'exp-art-class',
-        defaultSrc: 'art.jpg',
-        photoHint: '感官創作 04 藝術課程（檔名：art.jpg）',
+        src: 'art.jpg',
         badge: '感官創作 04',
         icon: '🎨',
         title: '藝術課程',
@@ -1379,9 +1110,7 @@
       },
       {
         id: 'campfire-night',
-        slotId: 'exp-campfire-night',
-        defaultSrc: 'campfire.jpg',
-        photoHint: '夜晚冒險 05 營火之夜（檔名：campfire.jpg）',
+        src: 'campfire.jpg',
         badge: '夜晚冒險 05',
         icon: '🔥',
         title: '營火之夜',
@@ -1392,9 +1121,7 @@
       },
       {
         id: 'dinner-cooking',
-        slotId: 'exp-dinner-cooking',
-        defaultSrc: 'prepare-for-dinner.jpg',
-        photoHint: '生活鍛鍊 06 晚餐自煮自食鍛鍊（檔名：prepare-for-dinner.jpg）',
+        src: 'prepare-for-dinner.jpg',
         badge: '生活鍛鍊 06',
         icon: '🍲',
         title: '晚餐自煮自食鍛鍊',
@@ -1405,142 +1132,20 @@
       }
     ];
 
-    // 暫存各圖片放置槽的預覽 Data URL（僅存在於目前瀏覽器工作階段）
-    const uploadedSlotImages = {};
+    let activeExperienceIndex = 0;
+    let experienceViewMode = 'all'; // 'all' | 'tabs'
+    let toastTimer = null;
 
     /**
-     * 預設照片成功載入時更新容器狀態
+     * 產生純淨的體驗圖片區塊（僅 <img>，無任何覆蓋層或按鈕）
      */
-    function handleSlotImageLoad(imgEl, slotId) {
-      if (!imgEl) return;
-      imgEl.classList.remove('hidden');
-      const slot = imgEl.closest(`[data-slot-id="${slotId}"]`) || document.querySelector(`[data-slot-id="${slotId}"]`);
-      if (slot) {
-        slot.classList.add('has-loaded-photo');
-      }
-    }
-
-    /**
-     * 預設照片尚未放進資料夾或載入失敗時，隱藏破圖並顯示檔名提示與本機預覽按鈕
-     */
-    function handleSlotImageError(imgEl, slotId) {
-      if (!imgEl) return;
-      imgEl.classList.add('hidden');
-      const slot = imgEl.closest(`[data-slot-id="${slotId}"]`) || document.querySelector(`[data-slot-id="${slotId}"]`);
-      if (slot && !uploadedSlotImages[slotId]) {
-        slot.classList.remove('has-loaded-photo');
-      }
-    }
-
-    /**
-     * 產生單一體驗項目的圖片放置框 HTML
-     */
-    function buildExperiencePhotoSlotHtml(item, compact = false) {
-      const existingSrc = uploadedSlotImages[item.slotId];
-      const previewImgHtml = existingSrc
-        ? `<img src="${escapeHtml(existingSrc)}" alt="${escapeHtml(item.title)} 預覽圖片" class="uploaded-preview" />`
-        : '';
-
-      const defaultSrc = item.defaultSrc || '';
-      const hasLoadedClass = existingSrc ? 'has-loaded-photo' : '';
-
+    function buildExperiencePhotoHtml(item, compact = false) {
       return `
-        <div
-          data-slot-id="${escapeHtml(item.slotId)}"
-          data-default-src="${escapeHtml(defaultSrc)}"
-          class="photo-slot ${hasLoadedClass} aspect-video w-full rounded-2xl ${compact ? 'mb-4' : 'mb-6'} flex flex-col items-center justify-center p-3.5 text-center"
-        >
-          ${
-            defaultSrc
-              ? `<img src="${escapeHtml(defaultSrc)}" alt="${escapeHtml(item.title)}（${escapeHtml(defaultSrc)}）" class="default-photo" onload="handleSlotImageLoad(this, '${escapeHtml(item.slotId)}')" onerror="handleSlotImageError(this, '${escapeHtml(item.slotId)}')" />`
-              : ''
-          }
-          ${previewImgHtml}
-          <div class="photo-slot-overlay flex flex-col items-center justify-center">
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${item.accentClass} mb-1">
-              檔名：<code class="font-mono">${escapeHtml(defaultSrc)}</code>（16:9）
-            </span>
-            <p class="text-xs ${compact ? '' : 'sm:text-sm'} font-semibold text-ink max-w-xl">
-              ${escapeHtml(item.photoHint)}
-            </p>
-            <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <label class="px-3 py-1 rounded-xl bg-moss hover:bg-mossDark text-paper text-xs font-semibold cursor-pointer transition-colors">
-                選擇本機圖片預覽
-                <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, '${escapeHtml(item.slotId)}')" />
-              </label>
-              <button
-                type="button"
-                onclick="clearSlotImage('${escapeHtml(item.slotId)}')"
-                class="px-2.5 py-1 rounded-xl bg-paper hover:bg-paperWarm text-inkMuted border border-herb/25 text-xs cursor-pointer transition-colors"
-              >
-                清除
-              </button>
-            </div>
-          </div>
+        <div class="photo-frame aspect-video w-full rounded-2xl ${compact ? 'mb-4' : 'mb-6'}">
+          <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" />
         </div>
       `;
     }
-
-    /**
-     * 處理本機圖片上傳預覽並套用至指定圖片槽位
-     */
-    function previewSlotImage(event, slotId) {
-      const file = event && event.target && event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        if (!e.target || !e.target.result) return;
-        uploadedSlotImages[slotId] = e.target.result;
-        applyImageToSlotDom(slotId, e.target.result);
-        showToast(`已載入「${file.name}」預覽（僅限目前瀏覽器畫面）`);
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    /**
-     * 將圖片套用至指定 slotId 的所有 DOM 元素
-     */
-    function applyImageToSlotDom(slotId, dataUrl) {
-      const slots = document.querySelectorAll(`[data-slot-id="${slotId}"]`);
-      slots.forEach((slot) => {
-        slot.classList.add('has-loaded-photo');
-        let img = slot.querySelector('img.uploaded-preview');
-        if (!img) {
-          img = document.createElement('img');
-          img.className = 'uploaded-preview';
-          img.alt = '已預覽圖片';
-          slot.prepend(img);
-        }
-        img.src = dataUrl;
-      });
-    }
-
-    /**
-     * 清除指定圖片槽位的本機預覽圖片，並嘗試還原同層資料夾預設照片
-     */
-    function clearSlotImage(slotId) {
-      delete uploadedSlotImages[slotId];
-      const slots = document.querySelectorAll(`[data-slot-id="${slotId}"]`);
-      slots.forEach((slot) => {
-        const img = slot.querySelector('img.uploaded-preview');
-        if (img) {
-          img.remove();
-        }
-        const defaultImg = slot.querySelector('img.default-photo');
-        if (defaultImg && !defaultImg.classList.contains('hidden') && defaultImg.complete && defaultImg.naturalWidth > 0) {
-          slot.classList.add('has-loaded-photo');
-        } else {
-          slot.classList.remove('has-loaded-photo');
-        }
-      });
-      showToast('已清除本機預覽（若同層有預設照片將自動還原）');
-    }
-
-    let activeExperienceIndex = 0;
-    let experienceViewMode = 'all'; // 'tabs' | 'all'
-    let toastTimer = null;
 
     /**
      * 渲染單一體驗分頁內容
@@ -1570,7 +1175,7 @@
             項目 ${activeExperienceIndex + 1} / ${EXPERIENCES.length}
           </div>
         </div>
-        ${buildExperiencePhotoSlotHtml(item, false)}
+        ${buildExperiencePhotoHtml(item, false)}
         <div class="space-y-3">
           ${paragraphsHtml}
         </div>
@@ -1606,7 +1211,7 @@
         return `
           <article class="rounded-3xl bg-paper waldorf-border shadow-card p-6 flex flex-col justify-between">
             <div>
-              ${buildExperiencePhotoSlotHtml(item, true)}
+              ${buildExperiencePhotoHtml(item, true)}
               <div class="flex items-center justify-between mb-4">
                 <span class="w-11 h-11 rounded-2xl ${item.accentClass} flex items-center justify-center text-xl" aria-hidden="true">${item.icon}</span>
                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-paperWarm text-inkMuted">${item.badge}</span>
@@ -1634,7 +1239,7 @@
     }
 
     /**
-     * 切換體驗檢視模式（分頁聚焦 / 六項卡片全覽）
+     * 切換體驗檢視模式（六項卡片全覽 / 分頁聚焦檢視）
      */
     function setExperienceView(mode) {
       experienceViewMode = mode;
@@ -1646,6 +1251,7 @@
 
       if (mode === 'tabs') {
         tabsBar.classList.remove('hidden');
+        tabsBar.classList.add('flex');
         tabPanel.classList.remove('hidden');
         allGrid.classList.add('hidden');
         allGrid.classList.remove('grid');
@@ -1653,6 +1259,7 @@
         modeAllBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-inkMuted hover:text-ink transition-colors cursor-pointer';
       } else {
         tabsBar.classList.add('hidden');
+        tabsBar.classList.remove('flex');
         tabPanel.classList.add('hidden');
         allGrid.classList.remove('hidden');
         allGrid.classList.add('grid');
@@ -1675,9 +1282,6 @@
 
     /**
      * 即時計算活動費用與住宿加購總金額
-     * 標準活動費：18,500 元/人
-     * 早鳥優惠（12/31前）：16,500 元/人
-     * 住宿加購（共五晚，周日~週四，不含周五住宿）：1,500 元/人
      */
     function calculateTotal() {
       const countInput = document.getElementById('participantCount');
@@ -1710,7 +1314,6 @@
 
       document.getElementById('calcTotalAmount').textContent = `${formatNumber(grandTotal)} 元`;
 
-      // 住宿限量 11 個床位提醒
       if (hasLodging) {
         if (count > 11) {
           lodgingNotice.className =
@@ -1757,7 +1360,7 @@
     }
 
     /**
-     * 顯示底部右下角 Toast 訊息框（不使用 alert）
+     * 顯示底部右下角 Toast 訊息框
      */
     function showToast(message) {
       const toast = document.getElementById('toastBox');
@@ -1897,7 +1500,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    //  Esc 鍵關閉彈窗與選單
+    // Esc 鍵關閉彈窗與選單
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeModal();
