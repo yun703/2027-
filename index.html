@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冬日山海行：把冬天交給山、海與土地，與動物做朋友｜2027 冬令營</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Serif TC（華德福溫潤書卷感）與 Noto Sans TC / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FBF8F1',        // 暖紙米白
+            paperWarm: '#F3EDE0',    // 溫潤米紙卡底
+            moss: '#3E5C4A',         // 森林苔綠
+            mossLight: '#567A64',    // 淺苔綠
+            mossDark: '#2B4234',     // 深苔綠
+            ocean: '#2E677D',        // 太平洋海藍
+            oceanLight: '#47869E',   // 淺海藍
+            herb: '#8C6239',         // 香草暖褐
+            herbLight: '#A97A4D',    // 淺香草褐
+            ink: '#2D2A26',          // 暖炭黑文字
+            inkMuted: '#5C564E'      // 次要暖灰文字
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(62, 92, 74, 0.12)',
+            card: '0 4px 20px -4px rgba(45, 42, 38, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 手感細緻紋理與自訂樣式 */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #FBF8F1;
+      color: #2D2A26;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+    }
+
+    .paper-texture {
+      background-image: radial-gradient(rgba(140, 98, 57, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .waldorf-border {
+      border: 1px solid rgba(140, 98, 57, 0.22);
+    }
+
+    /* 圖片放置框容器樣式 */
+    .photo-slot {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(243, 237, 224, 0.9), rgba(251, 248, 241, 0.95));
+      border: 1.5px dashed rgba(140, 98, 57, 0.35);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .photo-slot:hover {
+      border-color: rgba(62, 92, 74, 0.65);
+    }
+
+    .photo-slot img.uploaded-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 10;
+    }
+
+    .photo-slot img.default-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 5;
+    }
+
+    .photo-slot-overlay {
+      position: relative;
+      z-index: 20;
+      background: rgba(251, 248, 241, 0.88);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(140, 98, 57, 0.22);
+      border-radius: 1rem;
+      padding: 0.65rem 0.9rem;
+      max-width: 92%;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .photo-slot.has-loaded-photo:not(:hover) .photo-slot-overlay {
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+    }
+
+    .photo-slot.has-loaded-photo:hover .photo-slot-overlay {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* 手機觸控裝置上照片載入後仍可輕觸叫出操作列，避免 hover 失效 */
+    @media (hover: none) {
+      .photo-slot.has-loaded-photo:not(:hover) .photo-slot-overlay {
+        opacity: 0.92;
+        transform: translateY(0);
+        pointer-events: auto;
+        padding: 0.45rem 0.7rem;
+      }
+    }
+
+    /* 彈窗淡入動畫 */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-modal {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="paper-texture selection:bg-moss/20 selection:text-mossDark">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-herb/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- 品牌識別 -->
+        <a href="#top" class="flex items-center gap-2.5 group rounded-xl py-1 px-1.5 focus:outline-none">
+          <span class="w-9 h-9 rounded-full bg-moss text-paper flex items-center justify-center font-serif font-bold text-base shadow-sm group-hover:bg-mossDark transition-colors">
+            山海
+          </span>
+          <div class="leading-tight">
+            <span class="block font-serif font-bold text-sm sm:text-base text-ink">2027 冬日山海行</span>
+            <span class="block text-[11px] text-herb font-medium">台灣山海好生活協會</span>
+          </div>
+        </a>
+
+        <!-- 桌機版導覽連結 -->
+        <nav aria-label="主要導覽" class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#highlights" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink hover:text-moss hover:bg-moss/10 transition-colors">亮點</a>
+          <a href="#experiences" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink hover:text-ocean hover:bg-ocean/10 transition-colors">深度體驗</a>
+          <a href="#info" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink hover:text-herb hover:bg-herb/10 transition-colors">活動資訊</a>
+          <a href="#registration" class="px-3.5 py-2 rounded-full text-sm font-medium text-ink hover:text-moss hover:bg-moss/10 transition-colors">報名匯款</a>
+        </nav>
+
+        <!-- 右側快捷按鈕 -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfNxWcqO-PA4TW0HWbkU77GXY0qQy4h9-EaRNFSNk0JwZmadA/viewform?usp=dialog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-moss hover:bg-mossDark text-paper text-xs sm:text-sm font-semibold shadow-sm transition-all whitespace-nowrap"
+          >
+            <span>立即報名</span>
+          </a>
+          <button
+            type="button"
+            onclick="openModal('register')"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paperWarm hover:bg-herb/15 text-ink border border-herb/25 text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap"
+          >
+            <span>報名與匯款步驟</span>
+          </button>
+
+          <!-- 手機版選單切換按鈕 -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="開啟或關閉選單"
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink hover:bg-paperWarm border border-herb/20 cursor-pointer"
+          >
+            <span>立即報名</span>
+          </a>
+          <button
+            type="button"
+            onclick="openModal('register')"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paperWarm hover:bg-herb/15 text-ink border border-herb/25 text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <span>報名與匯款步驟</span>
+          </button>
+
+          <!-- 手機版選單切換按鈕 -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="開啟或關閉選單"
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl text-ink hover:bg-paperWarm border border-herb/20 cursor-pointer"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版下拉選單 -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-herb/15 space-y-1">
+        <a href="#highlights" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paperWarm">亮點</a>
+        <a href="#experiences" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paperWarm">深度體驗</a>
+        <a href="#info" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paperWarm">活動資訊</a>
+        <a href="#registration" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paperWarm">報名匯款</a>
+        <div class="pt-2 flex flex-col gap-2 px-2">
+          <a
+            href="https://docs.google.com/forms/d/1yxjB_naMtYRC5H-QZkSSt5U8tOoaJEnTzB7capl-CA8/preview"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="closeMobileMenu()"
+            class="w-full py-2.5 px-3 rounded-xl bg-moss text-paper text-sm font-semibold text-center"
+          >
+            立即報名（開啟表單）
+          </a>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              onclick="closeMobileMenu(); openModal('register');"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-paperWarm text-ink border border-herb/25 text-sm font-medium text-center cursor-pointer"
+            >
+              報名與匯款步驟
+            </button>
+            <button
+              type="button"
+              onclick="closeMobileMenu(); openModal('contact');"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-paperWarm text-herb border border-herb/30 text-sm font-medium text-center cursor-pointer"
+            >
+              聯絡主辦單位
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主視覺與前言（Hero & Intro） -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- 柔和山海與香草色塊裝飾 -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-ocean/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-32 -left-24 w-72 h-72 rounded-full bg-moss/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-herb/10 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="rounded-3xl bg-paper/95 waldorf-border shadow-soft p-6 sm:p-10 lg:p-14">
+        <!-- 主視覺橫幅圖片放置區（16:9 寬景） -->
+        <div class="mb-8">
+          <div
+            data-slot-id="hero-banner"
+            data-default-src="hero-banner.jpg"
+            class="photo-slot aspect-video sm:aspect-[21/9] w-full rounded-2xl flex flex-col items-center justify-center p-5 text-center"
+          >
+            <img
+              src="hero-banner.jpg"
+              alt="冬日山海行主視覺橫幅（hero-banner.jpg）"
+              class="default-photo"
+              onload="handleSlotImageLoad(this, 'hero-banner')"
+              onerror="handleSlotImageError(this, 'hero-banner')"
+            />
+            <div class="photo-slot-overlay flex flex-col items-center justify-center">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-moss/15 text-mossDark mb-1.5">
+                主視覺橫幅・檔名：<code class="ml-1 font-mono">hero-banner.jpg</code>（建議 16:9 / 21:9）
+              </span>
+              <p class="text-xs sm:text-sm font-bold text-ink">
+                花蓮太平洋海岸、溪口馬匹或農場香草陽光畫面（請與 index.html 放於同層資料夾）
+              </p>
+              <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                <label class="px-3.5 py-1.5 rounded-xl bg-moss hover:bg-mossDark text-paper text-xs font-semibold cursor-pointer shadow-xs transition-colors">
+                  選擇本機圖片預覽
+                  <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hero-banner')" />
+                </label>
+                <button
+                  type="button"
+                  onclick="clearSlotImage('hero-banner')"
+                  class="px-3 py-1.5 rounded-xl bg-paper hover:bg-paperWarm text-inkMuted border border-herb/25 text-xs font-medium cursor-pointer transition-colors"
+                >
+                  清除預覽
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-5">
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium bg-moss/12 text-mossDark">
+            2027 冬令營・五天生活與探索
+          </span>
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium bg-ocean/12 text-ocean">
+            花蓮山海 × 農場香草 × 華德福自然教育
+          </span>
+          <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium bg-herb/12 text-herb">
+            招收 9-14 歲（8 人以上即開營）
+          </span>
+        </div>
+
+        <h1 class="font-serif font-bold text-2xl sm:text-4xl lg:text-[2.65rem] leading-snug sm:leading-tight text-ink mb-6">
+          冬日山海行：把冬天交給山、海與土地，與動物做朋友
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed text-inkMuted mb-8 max-w-4xl">
+          這個冬天，不只有書本與螢幕，還有太平洋的海風、馬廄裡的溫度，以及泥土與香草的香氣。2027冬日山海行帶孩子走進花蓮的山海與農場，在五天的生活與探索中，學會觀察自然、動手創作，也練習照顧自己與夥伴。
+        </p>
+
+        <!-- 關鍵日期與場域快速一覽 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-8">
+          <div class="rounded-2xl bg-paperWarm/80 border border-herb/15 p-4">
+            <div class="text-xs font-semibold text-herb mb-1">報到日期</div>
+            <div class="text-sm sm:text-base font-bold text-ink">2027/01/24（日）下午</div>
+          </div>
+          <div class="rounded-2xl bg-paperWarm/80 border border-herb/15 p-4">
+            <div class="text-xs font-semibold text-moss mb-1">活動日期</div>
+            <div class="text-sm sm:text-base font-bold text-ink">2027/01/25（一）- 01/29（五）</div>
+            <div class="text-xs text-inkMuted mt-0.5">08:00 - 20:30<br />（01/29營隊16:30結束）</div>
+          </div>
+          <div class="rounded-2xl bg-paperWarm/80 border border-herb/15 p-4">
+            <div class="text-xs font-semibold text-ocean mb-1">早鳥優惠（12/31前）</div>
+            <div class="text-sm sm:text-base font-bold text-ocean">16,500元/人</div>
+            <div class="text-xs text-inkMuted mt-0.5">原價 18,500 元/人</div>
+          </div>
+          <div class="rounded-2xl bg-paperWarm/80 border border-herb/15 p-4">
+            <div class="text-xs font-semibold text-herb mb-1">住宿加購（限量11床）</div>
+            <div class="text-sm sm:text-base font-bold text-ink">1,500元/人</div>
+            <div class="text-xs text-inkMuted mt-0.5">共五晚，周日~週四（不含周五）</div>
+          </div>
+        </div>
+
+        <!-- 行動呼籲按鈕列 -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfNxWcqO-PA4TW0HWbkU77GXY0qQy4h9-EaRNFSNk0JwZmadA/viewform?usp=dialog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-2xl bg-moss hover:bg-mossDark text-paper font-semibold text-sm sm:text-base shadow-soft transition-all"
+          >
+            <span>立即報名</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="#registration"
+            class="inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-2xl bg-ocean hover:bg-oceanLight text-paper font-semibold text-sm sm:text-base transition-all"
+          >
+            <span>前往費用試算與報名匯款</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button
+            type="button"
+            onclick="openModal('register')"
+            class="inline-flex justify-center items-center gap-2 px-5 py-3.5 rounded-2xl bg-paperWarm hover:bg-herb/15 text-ink border border-herb/25 font-semibold text-sm sm:text-base transition-all cursor-pointer"
+          >
+            <span>查看報名與匯款步驟</span>
+          </button>
+          <button
+            type="button"
+            onclick="openModal('contact')"
+            class="inline-flex justify-center items-center gap-2 px-5 py-3.5 rounded-2xl bg-paperWarm hover:bg-herb/15 text-herb border border-herb/30 font-semibold text-sm sm:text-base transition-all cursor-pointer"
+          >
+            <span>聯絡主辦單位</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 活動亮點搶先看 -->
+  <section id="highlights" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-moss">Highlights</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-ink mt-1">
+          活動亮點搶先看
+        </h2>
+        <p class="text-sm sm:text-base text-inkMuted mt-2">
+          五天走進山海、馬場、農場與共學空間，在真實的生活工作與自然觀察中展開冬日旅程。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 亮點 1：保留 - 與動物做朋友 -->
+        <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div
+              data-slot-id="hl-1"
+              data-default-src="animal-friend.JPG"
+              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
+            >
+              <img
+                src="animal-friend.JPG"
+                alt="與動物做朋友（animal-friend.JPG）"
+                class="default-photo"
+                onload="handleSlotImageLoad(this, 'hl-1')"
+                onerror="handleSlotImageError(this, 'hl-1')"
+              />
+              <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-herb/15 text-herb mb-1">
+                  檔名：<code class="font-mono">animal-friend.JPG</code>（4:3）
+                </span>
+                <p class="text-xs font-semibold text-ink">🐴 馬廄照護、刷毛與馬場動物</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
+                    預覽照片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-1')" />
+                  </label>
+                  <button type="button" onclick="clearSlotImage('hl-1')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-herb/15 text-herb flex items-center justify-center text-2xl" aria-hidden="true">🐴</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-paperWarm text-herb">亮點 01</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-2.5">
+              與動物做朋友
+            </h3>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              親手清理馬廄、餵食、刷毛，除了近距離照顧馬匹，還能認識馬場內其他動物朋友們。
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-herb/10 text-xs text-herb font-medium">
+            溪口馬場・溫柔照護與觀察
+          </div>
+        </article>
+
+        <!-- 亮點 2：保留 - 海濱健走探險 -->
+        <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div
+              data-slot-id="hl-2"
+              data-default-src="ocean.jpg"
+              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
+            >
+              <img
+                src="ocean.jpg"
+                alt="海濱健走探險（ocean.jpg）"
+                class="default-photo"
+                onload="handleSlotImageLoad(this, 'hl-2')"
+                onerror="handleSlotImageError(this, 'hl-2')"
+              />
+              <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ocean/15 text-ocean mb-1">
+                  檔名：<code class="font-mono">ocean.jpg</code>（4:3）
+                </span>
+                <p class="text-xs font-semibold text-ink">🌊 在花蓮海濱長距離健行、寄居蟹與漂流木</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
+                    預覽照片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-2')" />
+                  </label>
+                  <button type="button" onclick="clearSlotImage('hl-2')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-ocean/15 text-ocean flex items-center justify-center text-2xl" aria-hidden="true">🌊</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-paperWarm text-ocean">亮點 02</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-2.5">
+              海濱健走探險
+            </h3>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              在花蓮海濱長距離健行，在沙灘、礫石灘與太平洋之間探索，尋找海浪留下的寶物，發現寄居蟹與各種型態的漂流木。
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-herb/10 text-xs text-ocean font-medium">
+            花蓮海濱・海岸健走與自然尋寶
+          </div>
+        </article>
+
+        <!-- 亮點 3：保留 - 美菊奶奶農場的豐收與手作 -->
+        <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div
+              data-slot-id="hl-3"
+              data-default-src="farm.jpg"
+              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
+            >
+              <img
+                src="farm.jpg"
+                alt="美菊奶奶農場的豐收與手作（farm.jpg）"
+                class="default-photo"
+                onload="handleSlotImageLoad(this, 'hl-3')"
+                onerror="handleSlotImageError(this, 'hl-3')"
+              />
+              <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-moss/15 text-moss mb-1">
+                  檔名：<code class="font-mono">farm.jpg</code>（4:3）
+                </span>
+                <p class="text-xs font-semibold text-ink">🌾 美菊奶奶農場採收、香草與螺旋花園</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
+                    預覽照片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-3')" />
+                  </label>
+                  <button type="button" onclick="clearSlotImage('hl-3')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-moss/15 text-moss flex items-center justify-center text-2xl" aria-hidden="true">🌾</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-paperWarm text-moss">亮點 03</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-2.5">
+              美菊奶奶農場的豐收與手作
+            </h3>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              採收冬季蔬菜與香草、動手做白蘿蔔料理、香草 DIY，並親手建造種滿花草與香草的螺旋花園。
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-herb/10 text-xs text-moss font-medium">
+            美菊農場・採收、料理與螺旋花園
+          </div>
+        </article>
+
+        <!-- 亮點 4：夜間營火 -->
+        <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div
+              data-slot-id="hl-campfire-prep"
+              data-default-src="campfire2.jpg"
+              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
+            >
+              <img
+                src="campfire2.jpg"
+                alt="夜間營火（campfire2.jpg）"
+                class="default-photo"
+                onload="handleSlotImageLoad(this, 'hl-campfire-prep')"
+                onerror="handleSlotImageError(this, 'hl-campfire-prep')"
+              />
+              <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-herb/15 text-herb mb-1">
+                  檔名：<code class="font-mono">campfire2.jpg</code>（4:3）
+                </span>
+                <p class="text-xs font-semibold text-ink">🔥 夜間營火、燒烤與夜色陪伴畫面</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
+                    預覽照片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-campfire-prep')" />
+                  </label>
+                  <button type="button" onclick="clearSlotImage('hl-campfire-prep')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-herb/15 text-herb flex items-center justify-center text-2xl" aria-hidden="true">🔥</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-paperWarm text-herb">亮點 04</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-2.5">
+              夜間營火
+            </h3>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              浪漫的營火晚會從搭建營火架構開始，稍後還有美味的燒烤料理大餐~
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-herb/10 text-xs text-herb font-medium">
+            營火之夜・料理與夜間冒險
+          </div>
+        </article>
+
+        <!-- 亮點 5：保留 - 孩子們快樂遊戲 -->
+        <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div
+              data-slot-id="hl-happy-play"
+              data-default-src="play-around.jpg"
+              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
+            >
+              <img
+                src="play-around.jpg"
+                alt="孩子們快樂遊戲（play-around.jpg）"
+                class="default-photo"
+                onload="handleSlotImageLoad(this, 'hl-happy-play')"
+                onerror="handleSlotImageError(this, 'hl-happy-play')"
+              />
+              <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-moss/15 text-mossDark mb-1">
+                  檔名：<code class="font-mono">play-around.jpg</code>（4:3）
+                </span>
+                <p class="text-xs font-semibold text-ink">🎈 孩子們在戶外奔跑、互動與快樂遊戲畫面</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
+                    預覽照片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-happy-play')" />
+                  </label>
+                  <button type="button" onclick="clearSlotImage('hl-happy-play')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-herb/15 text-herb flex items-center justify-center text-2xl" aria-hidden="true">🎈</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-moss/12 text-mossDark">亮點 05</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-2.5">
+              孩子們快樂遊戲
+            </h3>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              在寬闊的自然環境中盡情奔跑、合作遊戲與笑聲相伴，在自由玩耍裡建立夥伴默契。
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-herb/10 text-xs text-herb font-medium">
+            自然玩耍・夥伴互動時光
+          </div>
+        </article>
+
+        <!-- 亮點 6：華德福教育精神 -->
+        <article class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div>
+            <div
+              data-slot-id="hl-organic-field"
+              data-default-src="in-the-field.jpg"
+              class="photo-slot aspect-[4/3] w-full rounded-2xl mb-4 flex flex-col items-center justify-center p-3 text-center"
+            >
+              <img
+                src="in-the-field.jpg"
+                alt="華德福教育精神（in-the-field.jpg）"
+                class="default-photo"
+                onload="handleSlotImageLoad(this, 'hl-organic-field')"
+                onerror="handleSlotImageError(this, 'hl-organic-field')"
+              />
+              <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-moss/15 text-mossDark mb-1">
+                  檔名：<code class="font-mono">in-the-field.jpg</code>（4:3）
+                </span>
+                <p class="text-xs font-semibold text-ink">🍃 華德福教育精神：真實勞動、多感官體驗與自在玩樂</p>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <label class="px-2.5 py-1 rounded-lg bg-moss text-paper text-[11px] font-semibold cursor-pointer">
+                    預覽照片
+                    <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'hl-organic-field')" />
+                  </label>
+                  <button type="button" onclick="clearSlotImage('hl-organic-field')" class="px-2 py-1 rounded-lg bg-paper text-inkMuted border border-herb/25 text-[11px] cursor-pointer">清除</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-moss/15 text-moss flex items-center justify-center text-2xl" aria-hidden="true">🍃</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-moss/12 text-mossDark">亮點 06</span>
+            </div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-2.5">
+              華德福教育精神
+            </h3>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              在真實的勞動與互動中，重新連起與實物、自然和彼此的關係；透過多感官體驗打開身體知覺，讓孩子在自然裡安頓下來，找回生活原本的節奏。課程留有呼吸的空間，讓開心又專注的玩樂成為日常——因為好好玩，本身就是最重要的學習。
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-herb/10 text-xs text-moss font-medium">
+            華德福教育・真實勞動與自在玩樂
+          </div>
+        </article>
+      </div>
+
+      <!-- 結語標語橫幅 -->
+      <div class="mt-10 rounded-3xl bg-moss text-paper p-6 sm:p-8 shadow-soft text-center">
+        <p class="font-serif font-semibold text-lg sm:text-2xl leading-relaxed tracking-wide">
+          讓孩子在真實的體驗裡，把冬天的日子過得豐富又有溫度。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 詳細體驗內容區塊（互動分頁 + 完整卡片總覽） -->
+  <section id="experiences" class="py-14 sm:py-20 bg-paperWarm/60 border-y border-herb/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-ocean">Deep Experience</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-ink mt-1">
+            詳細體驗內容
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-2">
+            切換分頁查看各場域與課程細節，或瀏覽下方六大體驗項目完整內容。
+          </p>
+        </div>
+
+        <!-- 視圖切換模式：分頁聚焦 / 全部展開 -->
+        <div class="inline-flex rounded-2xl bg-paper p-1 border border-herb/20 self-start">
+          <button
+            id="modeAllBtn"
+            type="button"
+            onclick="setExperienceView('all')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-moss text-paper transition-colors cursor-pointer"
+          >
+            六項卡片全覽
+          </button>
+          <button
+            id="modeTabBtn"
+            type="button"
+            onclick="setExperienceView('tabs')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-inkMuted hover:text-ink transition-colors cursor-pointer"
+          >
+            分頁聚焦檢視
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 個體驗分頁按鈕列 -->
+      <div id="experienceTabsBar" role="tablist" aria-label="詳細體驗項目分頁" class="hidden items-center gap-2.5 overflow-x-auto pb-3 mb-6 -mx-1 px-1 snap-x snap-mandatory">
+        <button
+          role="tab"
+          aria-selected="true"
+          data-exp-tab="0"
+          onclick="selectExperienceTab(0)"
+          class="exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-herb text-paper shadow-sm transition-all cursor-pointer"
+        >
+          🐴 溪口馬場體驗
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-exp-tab="1"
+          onclick="selectExperienceTab(1)"
+          class="exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-paper text-ink hover:bg-paperWarm border border-herb/20 transition-all cursor-pointer"
+        >
+          🌊 鹽寮海濱健走探險
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-exp-tab="2"
+          onclick="selectExperienceTab(2)"
+          class="exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-paper text-ink hover:bg-paperWarm border border-herb/20 transition-all cursor-pointer"
+        >
+          🌾 農場體驗（美菊奶奶的農場）
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-exp-tab="3"
+          onclick="selectExperienceTab(3)"
+          class="exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-paper text-ink hover:bg-paperWarm border border-herb/20 transition-all cursor-pointer"
+        >
+          🎨 藝術課程
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-exp-tab="4"
+          onclick="selectExperienceTab(4)"
+          class="exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-paper text-ink hover:bg-paperWarm border border-herb/20 transition-all cursor-pointer"
+        >
+          🔥 營火之夜
+        </button>
+        <button
+          role="tab"
+          aria-selected="false"
+          data-exp-tab="5"
+          onclick="selectExperienceTab(5)"
+          class="exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-paper text-ink hover:bg-paperWarm border border-herb/20 transition-all cursor-pointer"
+        >
+          🍲 晚餐自煮自食鍛鍊
+        </button>
+      </div>
+
+      <!-- 分頁聚焦顯示區 -->
+      <div id="experienceTabPanel" class="hidden rounded-3xl bg-paper waldorf-border shadow-soft p-6 sm:p-10">
+        <!-- 由 JavaScript 動態渲染目前選中的體驗內容 -->
+      </div>
+
+      <!-- 六項卡片全覽區（切換至全覽或方便隨時查看時顯示） -->
+      <div id="experienceAllGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
+        <!-- 由 JavaScript 動態渲染全部 6 張體驗卡片 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 活動基本資訊區塊 -->
+  <section id="info" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-herb">Camp Information</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-ink mt-1">
+          活動基本資訊
+        </h2>
+        <p class="text-sm sm:text-base text-inkMuted mt-2">
+          完整掌握主辦單位、日期時間、場域與招收條件，讓家長與孩子安心準備出發。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 左卡：主辦與聯絡資訊 -->
+        <div class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-8 space-y-5">
+          <h3 class="font-serif font-bold text-xl text-mossDark border-b border-herb/15 pb-3">
+            主辦與聯絡窗口
+          </h3>
+
+          <div class="space-y-4 text-sm sm:text-base">
+            <div>
+              <div class="text-xs font-semibold text-herb mb-1">主辦單位</div>
+              <div class="font-bold text-ink">社團法人台灣山海好生活協會</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-herb mb-1">電子信箱</div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="emailText" class="font-semibold text-ocean select-all">500hood@500hood.org</span>
+                <button
+                  type="button"
+                  onclick="copyText('500hood@500hood.org', '已複製電子信箱：500hood@500hood.org')"
+                  class="px-3 py-1 rounded-xl text-xs font-semibold bg-ocean/12 hover:bg-ocean/20 text-ocean transition-colors cursor-pointer"
+                >
+                  一鍵複製信箱
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-herb mb-1">粉絲專頁</div>
+              <div class="font-semibold text-ink">伍佰人·五百事</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-herb mb-1">招收對象</div>
+              <div class="font-semibold text-ink">9-14歲，8人以上即開營</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右卡：日期、時段與主要場域 -->
+        <div class="rounded-3xl bg-paper/95 waldorf-border shadow-card p-6 sm:p-8 space-y-5">
+          <h3 class="font-serif font-bold text-xl text-ocean border-b border-herb/15 pb-3">
+            日期時段與主要場域
+          </h3>
+
+          <div class="space-y-4 text-sm sm:text-base">
+            <div>
+              <div class="text-xs font-semibold text-herb mb-1">報到日期</div>
+              <div class="font-bold text-ink">2027/01/24（日）下午</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-herb mb-1">活動日期</div>
+              <div class="font-bold text-ink">2027/01/25（一）- 01/29（五） 08:00 - 20:30（01/29營隊16:30結束）</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-herb mb-2">主要場域</div>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3.5 py-1.5 rounded-2xl bg-paperWarm border border-herb/20 text-ink font-medium text-sm">
+                  溪口馬場
+                </span>
+                <span class="px-3.5 py-1.5 rounded-2xl bg-paperWarm border border-herb/20 text-ink font-medium text-sm">
+                  花蓮海濱
+                </span>
+                <span class="px-3.5 py-1.5 rounded-2xl bg-paperWarm border border-herb/20 text-ink font-medium text-sm">
+                  美菊農場
+                </span>
+                <span class="px-3.5 py-1.5 rounded-2xl bg-paperWarm border border-herb/20 text-ink font-medium text-sm">
+                  光小孩幼兒共學基地
+                </span>
+              </div>
+
+              <!-- 場域與活動空間照片放置區（16:9） -->
+              <div
+                data-slot-id="venues-gallery"
+                data-default-src="classroom4.jpg"
+                class="photo-slot aspect-video w-full rounded-2xl flex flex-col items-center justify-center p-4 text-center"
+              >
+                <img
+                  src="classroom4.jpg"
+                  alt="主要場域空間照片（classroom4.jpg）"
+                  class="default-photo"
+                  onload="handleSlotImageLoad(this, 'venues-gallery')"
+                  onerror="handleSlotImageError(this, 'venues-gallery')"
+                />
+                <div class="photo-slot-overlay flex flex-col items-center justify-center">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ocean/15 text-ocean mb-1">
+                    主要場域・檔名：<code class="font-mono">classroom4.jpg</code>（16:9）
+                  </span>
+                  <p class="text-xs sm:text-sm font-semibold text-ink">
+                    溪口馬場、花蓮海濱、美菊農場或光小孩幼兒共學基地空間照
+                  </p>
+                  <div class="mt-2 flex items-center gap-2">
+                    <label class="px-3 py-1 rounded-xl bg-moss text-paper text-xs font-semibold cursor-pointer">
+                      選擇本機圖片預覽
+                      <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, 'venues-gallery')" />
+                    </label>
+                    <button type="button" onclick="clearSlotImage('venues-gallery')" class="px-2.5 py-1 rounded-xl bg-paper text-inkMuted border border-herb/25 text-xs cursor-pointer">清除預覽</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 報名匯款、費用試算與提醒區塊 -->
+  <section id="registration" class="py-14 sm:py-20 bg-paperWarm/60 border-t border-herb/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-moss">Fees & Remittance</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-ink mt-1">
+          報名匯款與費用試算
+        </h2>
+        <p class="text-sm sm:text-base text-inkMuted mt-2">
+          清楚列出活動費用、早鳥優惠、住宿加購與匯款帳戶，並提供即時費用試算與一鍵複製功能。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 左欄（7 格）：費用明細、匯款帳戶、包含項目與提醒 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 費用標準卡片 -->
+          <div class="rounded-3xl bg-paper waldorf-border shadow-card p-6 sm:p-8">
+            <h3 class="font-serif font-bold text-xl text-ink mb-4">活動費用與住宿加購</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-paperWarm/80 p-4 border border-herb/15">
+                <div class="text-xs font-semibold text-inkMuted">活動費用</div>
+                <div class="text-xl font-bold text-ink mt-1">18,500 元/人</div>
+                <div class="text-xs text-inkMuted mt-1">標準報名費用</div>
+              </div>
+              <div class="rounded-2xl bg-moss/10 p-4 border border-moss/25">
+                <div class="text-xs font-semibold text-mossDark">早鳥優惠</div>
+                <div class="text-xl font-bold text-moss mt-1">16,500元/人</div>
+                <div class="text-xs text-mossDark mt-1">12/31前報名優惠價</div>
+              </div>
+              <div class="rounded-2xl bg-herb/10 p-4 border border-herb/25">
+                <div class="text-xs font-semibold text-herb">住宿加購</div>
+                <div class="text-xl font-bold text-herb mt-1">1,500元/人</div>
+                <div class="text-xs text-inkMuted mt-1">共五晚，周日~週四，不含周五住宿（住宿限量11個床位）</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 匯款帳戶卡片 -->
+          <div class="rounded-3xl bg-paper waldorf-border shadow-card p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="font-serif font-bold text-xl text-mossDark">匯款帳戶資訊</h3>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-herb/15 text-herb">
+                請於填單後五日內匯款完成
+              </span>
+            </div>
+
+            <div class="rounded-2xl bg-paperWarm p-5 border border-herb/20 space-y-2.5 text-sm sm:text-base">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-inkMuted">銀行名稱</span>
+                <span class="font-bold text-ink">玉山銀行（808）花蓮分行</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-herb/10">
+                <span class="text-inkMuted">匯款帳號</span>
+                <div class="flex items-center gap-2.5">
+                  <span id="accountNumber" class="font-mono font-bold text-lg text-mossDark select-all">1023940034912</span>
+                  <button
+                    type="button"
+                    onclick="copyText('1023940034912', '已複製匯款帳號：1023940034912')"
+                    class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-moss hover:bg-mossDark text-paper transition-colors cursor-pointer"
+                  >
+                    複製帳號
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-2 border-t border-herb/10">
+                <span class="text-inkMuted">戶名</span>
+                <span class="font-bold text-ink">社團法人台灣山海好生活協會</span>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-herb font-medium mt-4">
+              請於填單後五日內匯款完成。
+            </p>
+          </div>
+
+          <!-- 費用包含、取消提醒與溫馨提醒 -->
+          <div class="rounded-3xl bg-paper waldorf-border shadow-card p-6 sm:p-8 space-y-5">
+            <div>
+              <h3 class="font-serif font-bold text-lg text-ink mb-2">▰ 費用包含</h3>
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+                每日午晚餐、點心費、教材費、戶外活動接送交通費、帶領者人事費、保險費、場地費等。
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-herb/15">
+              <h3 class="font-serif font-bold text-lg text-ink mb-2">▰ 取消提醒</h3>
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+                若報名後尚未繳費，想取消行程，也請務必來信取消呦！
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-herb/15">
+              <h3 class="font-serif font-bold text-lg text-herb mb-2">⭐ 溫馨提醒</h3>
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+                單位保有修改及終止本活動之權利，如有任何變更內容或詳細注意事項，將公布於伍佰人·五百事臉書粉絲專頁，再請留意。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄（5 格）：費用試算小工具 -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-paper waldorf-border shadow-soft p-6 sm:p-8 lg:sticky lg:top-24">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-moss">Fee Calculator</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-ocean/12 text-ocean">即時試算</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-ink mb-5">
+              費用試算小工具
+            </h3>
+
+            <!-- 參加人數 -->
+            <div class="mb-5">
+              <label for="participantCount" class="block text-sm font-semibold text-ink mb-2">
+                參加人數（位）
+              </label>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  aria-label="減少參加人數"
+                  onclick="adjustCount(-1)"
+                  class="w-12 h-12 rounded-2xl bg-paperWarm hover:bg-herb/20 border border-herb/25 font-bold text-lg text-ink flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  −
+                </button>
+                <input
+                  id="participantCount"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="1"
+                  oninput="calculateTotal()"
+                  class="w-24 min-h-[48px] text-center py-2.5 rounded-2xl bg-paperWarm border border-herb/25 font-bold text-lg text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+                />
+                <button
+                  type="button"
+                  aria-label="增加參加人數"
+                  onclick="adjustCount(1)"
+                  class="w-12 h-12 rounded-2xl bg-paperWarm hover:bg-herb/20 border border-herb/25 font-bold text-lg text-ink flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- 勾選選項 1：是否為 12/31 前早鳥 -->
+            <label class="flex items-start gap-3 p-4 rounded-2xl bg-paperWarm/80 border border-herb/15 mb-3.5 cursor-pointer hover:bg-paperWarm transition-colors">
+              <input
+                id="earlyBirdCheck"
+                type="checkbox"
+                checked
+                onchange="calculateTotal()"
+                class="mt-1 w-5 h-5 rounded accent-moss cursor-pointer"
+              />
+              <div class="text-sm">
+                <div class="font-bold text-ink">12/31 前早鳥優惠（16,500元/人）</div>
+                <div class="text-xs text-inkMuted mt-0.5">未勾選則以一般活動費用 18,500 元/人計算</div>
+              </div>
+            </label>
+
+            <!-- 勾選選項 2：是否加購 1,500 元五晚住宿 -->
+            <label class="flex items-start gap-3 p-4 rounded-2xl bg-paperWarm/80 border border-herb/15 mb-5 cursor-pointer hover:bg-paperWarm transition-colors">
+              <input
+                id="lodgingCheck"
+                type="checkbox"
+                onchange="calculateTotal()"
+                class="mt-1 w-5 h-5 rounded accent-herb cursor-pointer"
+              />
+              <div class="text-sm">
+                <div class="font-bold text-ink">加購五晚住宿（1,500元/人）</div>
+                <div class="text-xs text-inkMuted mt-0.5">共五晚，周日~週四，不含周五住宿（住宿限量11個床位）</div>
+              </div>
+            </label>
+
+            <!-- 住宿床位限量提示 -->
+            <div id="lodgingNotice" class="rounded-2xl bg-herb/12 border border-herb/25 p-3.5 mb-5 text-xs sm:text-sm text-herb font-medium leading-relaxed">
+              床位提醒：住宿限量 11 個床位（共五晚，周日~週四，不含周五住宿），加購前建議先與主辦單位確認床位餘額。
+            </div>
+
+            <!-- 試算明細與總金額 -->
+            <div class="rounded-2xl bg-mossDark text-paper p-5 space-y-2.5">
+              <div class="flex justify-between text-xs sm:text-sm text-paper/80">
+                <span id="calcBaseLabel">活動費（早鳥 16,500 × 1）</span>
+                <span id="calcBaseAmount">16,500 元</span>
+              </div>
+              <div class="flex justify-between text-xs sm:text-sm text-paper/80">
+                <span id="calcLodgingLabel">住宿加購（1,500 × 0）</span>
+                <span id="calcLodgingAmount">0 元</span>
+              </div>
+              <div class="pt-3 border-t border-paper/20 flex items-baseline justify-between">
+                <span class="text-sm font-semibold">試算總金額</span>
+                <span id="calcTotalAmount" class="text-2xl sm:text-3xl font-bold text-paper">16,500 元</span>
+              </div>
+            </div>
+
+            <!-- 彈窗操作按鈕 -->
+            <div class="mt-5 space-y-2.5">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfNxWcqO-PA4TW0HWbkU77GXY0qQy4h9-EaRNFSNk0JwZmadA/viewform?usp=dialog"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-4 rounded-2xl bg-moss hover:bg-mossDark text-paper text-sm sm:text-base font-semibold text-center shadow-sm transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>立即報名</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onclick="openModal('register')"
+                  class="py-3 px-4 rounded-2xl bg-paperWarm hover:bg-herb/15 text-ink border border-herb/25 text-sm font-semibold text-center transition-colors cursor-pointer"
+                >
+                  查看報名與匯款步驟
+                </button>
+                <button
+                  type="button"
+                  onclick="openModal('contact')"
+                  class="py-3 px-4 rounded-2xl bg-paperWarm hover:bg-herb/15 text-ink border border-herb/25 text-sm font-semibold text-center transition-colors cursor-pointer"
+                >
+                  聯絡主辦單位
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-paper border-t border-herb/20 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
+      <div>
+        <span class="font-serif font-bold text-ink">2027 冬日山海行</span>・社團法人台灣山海好生活協會
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>信箱：500hood@500hood.org</span>
+        <span>粉專：伍佰人·五百事</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 互動提示 Toast 訊息框 -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-ink text-paper px-4 py-3 text-sm font-medium shadow-xl border border-paper/15"
+  >
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- 互動彈窗（查看報名與匯款步驟 / 聯絡主辦單位表單預覽） -->
+  <div
+    id="infoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/55 backdrop-blur-xs"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="animate-modal w-full max-w-xl rounded-3xl bg-paper waldorf-border shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-herb/15 pb-4 mb-5">
+        <div>
+          <span id="modalBadge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-moss/12 text-mossDark mb-1.5">
+            報名與匯款指引
+          </span>
+          <h3 id="modalTitle" class="font-serif font-bold text-xl sm:text-2xl text-ink">
+            查看報名與匯款步驟
+          </h3>
+        </div>
+        <button
+          type="button"
+          aria-label="關閉視窗"
+          onclick="closeModal()"
+          class="p-2 rounded-xl text-inkMuted hover:text-ink hover:bg-paperWarm cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 模式 A：查看報名與匯款步驟 -->
+      <div id="modalRegisterContent" class="space-y-4 text-sm sm:text-base text-inkMuted leading-relaxed">
+        <ol class="space-y-3 list-decimal list-inside">
+          <li class="rounded-2xl bg-paperWarm/80 p-3.5 border border-herb/15">
+            <span class="font-bold text-ink">確認資格與費用：</span>
+            招收 9-14歲（8人以上即開營）。12/31前報名享早鳥優惠 16,500元/人（一般 18,500 元/人）；若需住宿加購為 1,500元/人（共五晚，周日~週四，不含周五住宿，住宿限量11個床位）。
+          </li>
+          <li class="rounded-2xl bg-paperWarm/80 p-3.5 border border-herb/15">
+            <span class="font-bold text-ink">填寫報名表單並於五日內匯款：</span>
+            請於填單後五日內匯款完成至
+            <span class="font-semibold text-ink">玉山銀行（808）花蓮分行｜帳號：1023940034912｜戶名：社團法人台灣山海好生活協會</span>。
+          </li>
+          <li class="rounded-2xl bg-paperWarm/80 p-3.5 border border-herb/15">
+            <span class="font-bold text-ink">留意行前與取消規範：</span>
+            2027/01/24（日）下午報到，01/25（一）- 01/29（五）08:00 - 20:30（01/29營隊16:30結束）進行活動。若報名後尚未繳費欲取消，請務必來信 <span class="font-semibold text-ocean">500hood@500hood.org</span> 取消。
+          </li>
+        </ol>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfNxWcqO-PA4TW0HWbkU77GXY0qQy4h9-EaRNFSNk0JwZmadA/viewform?usp=dialog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-2xl bg-moss hover:bg-mossDark text-paper text-sm font-semibold inline-flex items-center gap-1"
+          >
+            <span>立即報名</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            onclick="copyText('1023940034912', '已複製匯款帳號：1023940034912')"
+            class="px-4 py-2.5 rounded-2xl bg-paperWarm hover:bg-moss/15 text-mossDark border border-moss/30 text-sm font-semibold cursor-pointer"
+          >
+            一鍵複製匯款帳號
+          </button>
+          <button
+            type="button"
+            onclick="switchModalMode('contact')"
+            class="px-4 py-2.5 rounded-2xl bg-paperWarm hover:bg-herb/15 text-herb border border-herb/25 text-sm font-semibold cursor-pointer"
+          >
+            切換至聯絡主辦單位表單
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式 B：聯絡主辦單位表單預覽 -->
+      <div id="modalContactContent" class="hidden space-y-4">
+        <p class="text-sm text-inkMuted">
+          此為報名洽詢與來信取消預覽表單，填寫後可產生信件內容或直接複製主辦單位信箱（<span class="font-semibold text-ocean">500hood@500hood.org</span>）寄出。
+        </p>
+
+        <form id="contactPreviewForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="parentName" class="block text-xs sm:text-sm font-semibold text-ink mb-1">家長／聯絡人姓名</label>
+              <input
+                id="parentName"
+                type="text"
+                required
+                placeholder="例如：林小華"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-paperWarm border border-herb/25 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+              />
+            </div>
+            <div>
+              <label for="childAge" class="block text-xs sm:text-sm font-semibold text-ink mb-1">孩子年齡（9-14歲）</label>
+              <input
+                id="childAge"
+                type="text"
+                placeholder="例如：11歲"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-paperWarm border border-herb/25 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="inquiryType" class="block text-xs sm:text-sm font-semibold text-ink mb-1">洽詢項目</label>
+            <select
+              id="inquiryType"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-paperWarm border border-herb/25 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+            >
+              <option value="報名與早鳥優惠洽詢">報名與早鳥優惠洽詢</option>
+              <option value="住宿加購（限量11床）名額確認">住宿加購（限量11床）名額確認</option>
+              <option value="匯款對帳通知">匯款對帳通知</option>
+              <option value="尚未繳費行程取消通知">尚未繳費行程取消通知</option>
+              <option value="其他課程與場域問題">其他課程與場域問題</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inquiryMessage" class="block text-xs sm:text-sm font-semibold text-ink mb-1">留言內容</label>
+            <textarea
+              id="inquiryMessage"
+              rows="3"
+              required
+              placeholder="請輸入您想詢問的內容，或欲取消報名的孩子姓名與聯絡資訊..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-paperWarm border border-herb/25 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+            ></textarea>
+          </div>
+
+          <div id="contactPreviewResult" class="hidden rounded-2xl bg-moss/10 border border-moss/25 p-3.5 text-xs sm:text-sm text-mossDark"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button
+              type="button"
+              onclick="copyText('500hood@500hood.org', '已複製主辦單位信箱：500hood@500hood.org')"
+              class="px-4 py-2.5 rounded-2xl bg-paperWarm hover:bg-herb/15 text-herb border border-herb/25 text-sm font-semibold cursor-pointer"
+            >
+              複製信箱 500hood@500hood.org
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-2xl bg-moss hover:bg-mossDark text-paper text-sm font-semibold shadow-sm cursor-pointer"
+            >
+              產生洽詢摘要
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 六項詳細體驗資料
+     * 完整收錄溪口馬場體驗、鹽寮海濱健走探險、農場體驗、藝術課程、營火之夜、晚餐自煮自食鍛鍊
+     */
+    const EXPERIENCES = [
+      {
+        id: 'horse-farm',
+        slotId: 'exp-horse-farm',
+        defaultSrc: 'animal-friends.JPG',
+        photoHint: '場域體驗 01 溪口馬場體驗（檔名：animal-friends.JPG）',
+        badge: '場域體驗 01',
+        icon: '🐴',
+        title: '溪口馬場體驗',
+        accentClass: 'bg-herb/15 text-herb',
+        paragraphs: [
+          '這座馬場不只是馬匹快樂生活的家，還有許多動物一起在此生活，是充滿歡樂的動物園，有雞舍、鸚鵡、雪貂...還有一座小湖泊，猜猜看還有哪些快樂的動物居民住在這裡吧~'
+        ]
+      },
+      {
+        id: 'coast-hike',
+        slotId: 'exp-coast-hike',
+        defaultSrc: 'ocean2.jpg',
+        photoHint: '海岸探險 02 鹽寮海濱健走探險（檔名：ocean2.jpg）',
+        badge: '海岸探險 02',
+        icon: '🌊',
+        title: '鹽寮海濱健走探險',
+        accentClass: 'bg-ocean/15 text-ocean',
+        paragraphs: [
+          '在花蓮海濱長距離健行，途中金黃沙灘與礫石灘交錯，面對廣大的太平洋，直接體驗花蓮的大山大海風光。冬季海濱不能下水，顯得安靜，但大自然卻有更多寶物被海浪遺留在沙灘上：經過海水掏洗磨圓的閃亮礦石、一片片白色小船板似的烏賊花枝殼、色彩繽紛有輻射花紋的海膽殼、害羞愛躲藏的寄居蟹、貝殼海菜和奇形怪狀的漂流木~~等待幸運眼尖的孩子來發覺。'
+        ]
+      },
+      {
+        id: 'grandma-farm',
+        slotId: 'exp-grandma-farm',
+        defaultSrc: 'farm2.jpg',
+        photoHint: '土地手作 03 農場體驗（檔名：farm2.jpg）',
+        badge: '土地手作 03',
+        icon: '🌾',
+        title: '農場體驗',
+        accentClass: 'bg-moss/15 text-moss',
+        paragraphs: [
+          '來到美菊奶奶的農場，來場豐富的農事體驗～',
+          '可以採收在溫室和戶外豐盛成長的各種各樣冬季蔬菜和香草。白蘿蔔可以醃漬與料理，他的葉子還能製成雪裡紅，農場裡的各式香草可以製成美味青醬、讓料理風味增添層次的香草鹽、療癒身心的香草沐浴包。',
+          '我們也預計帶著孩子親手建造一座小小的螺旋花園，親自種滿花朵與香草，在農場留下孩子生意盎然的禮物。',
+          '(農場的步調與天候息息相關，會視現場狀況彈性安排課程，期望讓孩子們在這個冬天收穫豐盛。)'
+        ]
+      },
+      {
+        id: 'art-class',
+        slotId: 'exp-art-class',
+        defaultSrc: 'art.jpg',
+        photoHint: '感官創作 04 藝術課程（檔名：art.jpg）',
+        badge: '感官創作 04',
+        icon: '🎨',
+        title: '藝術課程',
+        accentClass: 'bg-herb/15 text-herb',
+        paragraphs: [
+          '除了動態課程，也準備了靜態課程，讓孩子透過藝術創作凝聚專注力，在色彩與手作中感受冬日節奏與內在平靜。'
+        ]
+      },
+      {
+        id: 'campfire-night',
+        slotId: 'exp-campfire-night',
+        defaultSrc: 'campfire.jpg',
+        photoHint: '夜晚冒險 05 營火之夜（檔名：campfire.jpg）',
+        badge: '夜晚冒險 05',
+        icon: '🔥',
+        title: '營火之夜',
+        accentClass: 'bg-ocean/15 text-ocean',
+        paragraphs: [
+          '圍著溫暖火光準備燒烤料理，在冬夜裡分享故事與彼此陪伴的溫度。'
+        ]
+      },
+      {
+        id: 'dinner-cooking',
+        slotId: 'exp-dinner-cooking',
+        defaultSrc: 'prepare-for-dinner.jpg',
+        photoHint: '生活鍛鍊 06 晚餐自煮自食鍛鍊（檔名：prepare-for-dinner.jpg）',
+        badge: '生活鍛鍊 06',
+        icon: '🍲',
+        title: '晚餐自煮自食鍛鍊',
+        accentClass: 'bg-moss/15 text-moss',
+        paragraphs: [
+          '讓孩子練習與夥伴一起動手備料、烹調，在真實的生活工作中練習合作與照顧自己，等到享用自己完成的料理時，除了美好的風味外還會多一份踏實的滿足感呢！'
+        ]
+      }
+    ];
+
+    // 暫存各圖片放置槽的預覽 Data URL（僅存在於目前瀏覽器工作階段）
+    const uploadedSlotImages = {};
+
+    /**
+     * 預設照片成功載入時更新容器狀態
+     */
+    function handleSlotImageLoad(imgEl, slotId) {
+      if (!imgEl) return;
+      imgEl.classList.remove('hidden');
+      const slot = imgEl.closest(`[data-slot-id="${slotId}"]`) || document.querySelector(`[data-slot-id="${slotId}"]`);
+      if (slot) {
+        slot.classList.add('has-loaded-photo');
+      }
+    }
+
+    /**
+     * 預設照片尚未放進資料夾或載入失敗時，隱藏破圖並顯示檔名提示與本機預覽按鈕
+     */
+    function handleSlotImageError(imgEl, slotId) {
+      if (!imgEl) return;
+      imgEl.classList.add('hidden');
+      const slot = imgEl.closest(`[data-slot-id="${slotId}"]`) || document.querySelector(`[data-slot-id="${slotId}"]`);
+      if (slot && !uploadedSlotImages[slotId]) {
+        slot.classList.remove('has-loaded-photo');
+      }
+    }
+
+    /**
+     * 產生單一體驗項目的圖片放置框 HTML
+     */
+    function buildExperiencePhotoSlotHtml(item, compact = false) {
+      const existingSrc = uploadedSlotImages[item.slotId];
+      const previewImgHtml = existingSrc
+        ? `<img src="${escapeHtml(existingSrc)}" alt="${escapeHtml(item.title)} 預覽圖片" class="uploaded-preview" />`
+        : '';
+
+      const defaultSrc = item.defaultSrc || '';
+      const hasLoadedClass = existingSrc ? 'has-loaded-photo' : '';
+
+      return `
+        <div
+          data-slot-id="${escapeHtml(item.slotId)}"
+          data-default-src="${escapeHtml(defaultSrc)}"
+          class="photo-slot ${hasLoadedClass} aspect-video w-full rounded-2xl ${compact ? 'mb-4' : 'mb-6'} flex flex-col items-center justify-center p-3.5 text-center"
+        >
+          ${
+            defaultSrc
+              ? `<img src="${escapeHtml(defaultSrc)}" alt="${escapeHtml(item.title)}（${escapeHtml(defaultSrc)}）" class="default-photo" onload="handleSlotImageLoad(this, '${escapeHtml(item.slotId)}')" onerror="handleSlotImageError(this, '${escapeHtml(item.slotId)}')" />`
+              : ''
+          }
+          ${previewImgHtml}
+          <div class="photo-slot-overlay flex flex-col items-center justify-center">
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${item.accentClass} mb-1">
+              檔名：<code class="font-mono">${escapeHtml(defaultSrc)}</code>（16:9）
+            </span>
+            <p class="text-xs ${compact ? '' : 'sm:text-sm'} font-semibold text-ink max-w-xl">
+              ${escapeHtml(item.photoHint)}
+            </p>
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+              <label class="px-3 py-1 rounded-xl bg-moss hover:bg-mossDark text-paper text-xs font-semibold cursor-pointer transition-colors">
+                選擇本機圖片預覽
+                <input type="file" accept="image/*" class="hidden" onchange="previewSlotImage(event, '${escapeHtml(item.slotId)}')" />
+              </label>
+              <button
+                type="button"
+                onclick="clearSlotImage('${escapeHtml(item.slotId)}')"
+                class="px-2.5 py-1 rounded-xl bg-paper hover:bg-paperWarm text-inkMuted border border-herb/25 text-xs cursor-pointer transition-colors"
+              >
+                清除
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 處理本機圖片上傳預覽並套用至指定圖片槽位
+     */
+    function previewSlotImage(event, slotId) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        if (!e.target || !e.target.result) return;
+        uploadedSlotImages[slotId] = e.target.result;
+        applyImageToSlotDom(slotId, e.target.result);
+        showToast(`已載入「${file.name}」預覽（僅限目前瀏覽器畫面）`);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    /**
+     * 將圖片套用至指定 slotId 的所有 DOM 元素
+     */
+    function applyImageToSlotDom(slotId, dataUrl) {
+      const slots = document.querySelectorAll(`[data-slot-id="${slotId}"]`);
+      slots.forEach((slot) => {
+        slot.classList.add('has-loaded-photo');
+        let img = slot.querySelector('img.uploaded-preview');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'uploaded-preview';
+          img.alt = '已預覽圖片';
+          slot.prepend(img);
+        }
+        img.src = dataUrl;
+      });
+    }
+
+    /**
+     * 清除指定圖片槽位的本機預覽圖片，並嘗試還原同層資料夾預設照片
+     */
+    function clearSlotImage(slotId) {
+      delete uploadedSlotImages[slotId];
+      const slots = document.querySelectorAll(`[data-slot-id="${slotId}"]`);
+      slots.forEach((slot) => {
+        const img = slot.querySelector('img.uploaded-preview');
+        if (img) {
+          img.remove();
+        }
+        const defaultImg = slot.querySelector('img.default-photo');
+        if (defaultImg && !defaultImg.classList.contains('hidden') && defaultImg.complete && defaultImg.naturalWidth > 0) {
+          slot.classList.add('has-loaded-photo');
+        } else {
+          slot.classList.remove('has-loaded-photo');
+        }
+      });
+      showToast('已清除本機預覽（若同層有預設照片將自動還原）');
+    }
+
+    let activeExperienceIndex = 0;
+    let experienceViewMode = 'all'; // 'tabs' | 'all'
+    let toastTimer = null;
+
+    /**
+     * 渲染單一體驗分頁內容
+     */
+    function renderExperienceTabPanel() {
+      const panel = document.getElementById('experienceTabPanel');
+      const item = EXPERIENCES[activeExperienceIndex];
+      if (!panel || !item) return;
+
+      const paragraphsHtml = item.paragraphs
+        .map(
+          (text) =>
+            `<p class="text-base sm:text-lg text-ink leading-relaxed">${escapeHtml(text)}</p>`
+        )
+        .join('');
+
+      panel.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-herb/15">
+          <div class="flex items-center gap-3.5">
+            <span class="w-12 h-12 rounded-2xl ${item.accentClass} flex items-center justify-center text-2xl" aria-hidden="true">${item.icon}</span>
+            <div>
+              <span class="text-xs font-semibold text-herb block">${item.badge}</span>
+              <h3 class="font-serif font-bold text-xl sm:text-2xl text-ink">${escapeHtml(item.title)}</h3>
+            </div>
+          </div>
+          <div class="text-xs text-inkMuted">
+            項目 ${activeExperienceIndex + 1} / ${EXPERIENCES.length}
+          </div>
+        </div>
+        ${buildExperiencePhotoSlotHtml(item, false)}
+        <div class="space-y-3">
+          ${paragraphsHtml}
+        </div>
+      `;
+
+      // 更新分頁按鈕狀態
+      const tabButtons = document.querySelectorAll('.exp-tab-btn');
+      tabButtons.forEach((btn, idx) => {
+        const isSelected = idx === activeExperienceIndex;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          btn.className =
+            'exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-herb text-paper shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className =
+            'exp-tab-btn snap-start shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-semibold bg-paper text-ink hover:bg-paperWarm border border-herb/20 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    /**
+     * 渲染全部六張體驗卡片
+     */
+    function renderAllExperienceCards() {
+      const grid = document.getElementById('experienceAllGrid');
+      if (!grid) return;
+
+      grid.innerHTML = EXPERIENCES.map((item) => {
+        const bodyHtml = item.paragraphs
+          .map((p) => `<p class="text-sm sm:text-base text-inkMuted leading-relaxed">${escapeHtml(p)}</p>`)
+          .join('');
+
+        return `
+          <article class="rounded-3xl bg-paper waldorf-border shadow-card p-6 flex flex-col justify-between">
+            <div>
+              ${buildExperiencePhotoSlotHtml(item, true)}
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl ${item.accentClass} flex items-center justify-center text-xl" aria-hidden="true">${item.icon}</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-paperWarm text-inkMuted">${item.badge}</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg sm:text-xl text-ink mb-3">${escapeHtml(item.title)}</h3>
+              <div class="space-y-2">
+                ${bodyHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 切換詳細體驗分頁
+     */
+    function selectExperienceTab(index) {
+      activeExperienceIndex = index;
+      if (experienceViewMode !== 'tabs') {
+        setExperienceView('tabs');
+      } else {
+        renderExperienceTabPanel();
+      }
+    }
+
+    /**
+     * 切換體驗檢視模式（分頁聚焦 / 六項卡片全覽）
+     */
+    function setExperienceView(mode) {
+      experienceViewMode = mode;
+      const tabsBar = document.getElementById('experienceTabsBar');
+      const tabPanel = document.getElementById('experienceTabPanel');
+      const allGrid = document.getElementById('experienceAllGrid');
+      const modeTabBtn = document.getElementById('modeTabBtn');
+      const modeAllBtn = document.getElementById('modeAllBtn');
+
+      if (mode === 'tabs') {
+        tabsBar.classList.remove('hidden');
+        tabPanel.classList.remove('hidden');
+        allGrid.classList.add('hidden');
+        allGrid.classList.remove('grid');
+        modeTabBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-moss text-paper transition-colors cursor-pointer';
+        modeAllBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-inkMuted hover:text-ink transition-colors cursor-pointer';
+      } else {
+        tabsBar.classList.add('hidden');
+        tabPanel.classList.add('hidden');
+        allGrid.classList.remove('hidden');
+        allGrid.classList.add('grid');
+        modeAllBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-moss text-paper transition-colors cursor-pointer';
+        modeTabBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-inkMuted hover:text-ink transition-colors cursor-pointer';
+      }
+    }
+
+    /**
+     * 調整參加人數
+     */
+    function adjustCount(delta) {
+      const input = document.getElementById('participantCount');
+      if (!input) return;
+      const current = parseInt(input.value, 10) || 1;
+      const next = Math.min(20, Math.max(1, current + delta));
+      input.value = next;
+      calculateTotal();
+    }
+
+    /**
+     * 即時計算活動費用與住宿加購總金額
+     * 標準活動費：18,500 元/人
+     * 早鳥優惠（12/31前）：16,500 元/人
+     * 住宿加購（共五晚，周日~週四，不含周五住宿）：1,500 元/人
+     */
+    function calculateTotal() {
+      const countInput = document.getElementById('participantCount');
+      const earlyBirdCheck = document.getElementById('earlyBirdCheck');
+      const lodgingCheck = document.getElementById('lodgingCheck');
+      const lodgingNotice = document.getElementById('lodgingNotice');
+
+      let count = parseInt(countInput.value, 10);
+      if (isNaN(count) || count < 1) {
+        count = 1;
+      }
+
+      const isEarlyBird = Boolean(earlyBirdCheck && earlyBirdCheck.checked);
+      const hasLodging = Boolean(lodgingCheck && lodgingCheck.checked);
+
+      const unitCampFee = isEarlyBird ? 16500 : 18500;
+      const unitLodgingFee = hasLodging ? 1500 : 0;
+
+      const baseTotal = unitCampFee * count;
+      const lodgingTotal = unitLodgingFee * count;
+      const grandTotal = baseTotal + lodgingTotal;
+
+      document.getElementById('calcBaseLabel').textContent =
+        `活動費（${isEarlyBird ? '早鳥 16,500' : '一般 18,500'} × ${count}）`;
+      document.getElementById('calcBaseAmount').textContent = `${formatNumber(baseTotal)} 元`;
+
+      document.getElementById('calcLodgingLabel').textContent =
+        `住宿加購（1,500 × ${hasLodging ? count : 0}）`;
+      document.getElementById('calcLodgingAmount').textContent = `${formatNumber(lodgingTotal)} 元`;
+
+      document.getElementById('calcTotalAmount').textContent = `${formatNumber(grandTotal)} 元`;
+
+      // 住宿限量 11 個床位提醒
+      if (hasLodging) {
+        if (count > 11) {
+          lodgingNotice.className =
+            'rounded-2xl bg-herb/20 border border-herb p-3.5 mb-5 text-xs sm:text-sm text-ink font-semibold leading-relaxed';
+          lodgingNotice.textContent =
+            `注意：住宿限量 11 個床位（共五晚，周日~週四，不含周五住宿），您目前選擇 ${count} 位加購住宿，請務必先來信 500hood@500hood.org 確認床位是否足夠。`;
+        } else {
+          lodgingNotice.className =
+            'rounded-2xl bg-herb/12 border border-herb/30 p-3.5 mb-5 text-xs sm:text-sm text-herb font-medium leading-relaxed';
+          lodgingNotice.textContent =
+            `已納入 ${count} 位住宿加購（共五晚，周日~週四，不含周五住宿）。提醒：住宿限量 11 個床位，實際床位以主辦單位回覆為準。`;
+        }
+      } else {
+        lodgingNotice.className =
+          'rounded-2xl bg-paperWarm border border-herb/20 p-3.5 mb-5 text-xs sm:text-sm text-inkMuted leading-relaxed';
+        lodgingNotice.textContent =
+          '未勾選住宿加購。若需加購住宿為 1,500元/人（共五晚，周日~週四，不含周五住宿），住宿限量11個床位。';
+      }
+    }
+
+    /**
+     * 一鍵複製文字並顯示提示訊息（相容 iframe 環境）
+     */
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (successful) {
+          showToast(successMsg || `已複製：${text}`);
+          return;
+        }
+      } catch (err) {
+        // 退回下方提示
+      }
+      showToast(`請手動複製：${text}`);
+    }
+
+    /**
+     * 顯示底部右下角 Toast 訊息框（不使用 alert）
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toastBox');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /**
+     * 手機版選單切換
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      if (!menu || !btn) return;
+
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      if (!menu || !btn) return;
+
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    /**
+     * 開啟彈窗並切換內容模式（'register' | 'contact'）
+     */
+    function openModal(mode) {
+      const modal = document.getElementById('infoModal');
+      if (!modal) return;
+      switchModalMode(mode || 'register');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function switchModalMode(mode) {
+      const badge = document.getElementById('modalBadge');
+      const title = document.getElementById('modalTitle');
+      const regContent = document.getElementById('modalRegisterContent');
+      const contactContent = document.getElementById('modalContactContent');
+
+      if (mode === 'contact') {
+        badge.textContent = '聯絡主辦單位';
+        badge.className = 'inline-block text-xs font-semibold px-3 py-1 rounded-full bg-ocean/12 text-ocean mb-1.5';
+        title.textContent = '聯絡主辦單位（表單預覽）';
+        regContent.classList.add('hidden');
+        contactContent.classList.remove('hidden');
+      } else {
+        badge.textContent = '報名與匯款指引';
+        badge.className = 'inline-block text-xs font-semibold px-3 py-1 rounded-full bg-moss/12 text-mossDark mb-1.5';
+        title.textContent = '查看報名與匯款步驟';
+        contactContent.classList.add('hidden');
+        regContent.classList.remove('hidden');
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('infoModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === 'infoModal') {
+        closeModal();
+      }
+    }
+
+    /**
+     * 處理聯絡表單預覽提交，產生可直接寄往 500hood@500hood.org 的摘要
+     */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('parentName').value.trim();
+      const age = document.getElementById('childAge').value.trim();
+      const type = document.getElementById('inquiryType').value;
+      const msg = document.getElementById('inquiryMessage').value.trim();
+      const resultBox = document.getElementById('contactPreviewResult');
+
+      const summaryText =
+        `收件信箱：500hood@500hood.org\n主旨：【2027冬日山海行】${type} - ${name}\n` +
+        (age ? `孩子年齡：${age}\n` : '') +
+        `內容：${msg}`;
+
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = `
+        <div class="font-bold mb-1">已產生洽詢摘要（可寄至 500hood@500hood.org）：</div>
+        <pre class="whitespace-pre-wrap font-sans text-xs text-ink bg-paper/80 p-2.5 rounded-xl border border-moss/20">${escapeHtml(summaryText)}</pre>
+      `;
+      showToast('已產生洽詢摘要，可複製信箱寄送至 500hood@500hood.org');
+    }
+
+    /**
+     * 數字千分位格式化
+     */
+    function formatNumber(num) {
+      return Number(num || 0).toLocaleString('zh-Hant-TW');
+    }
+
+    /**
+     * HTML 特殊字元跳脫
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    //  Esc 鍵關閉彈窗與選單
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeMobileMenu();
+      }
+    });
+
+    // 初始化頁面元件
+    window.addEventListener('DOMContentLoaded', function () {
+      renderExperienceTabPanel();
+      renderAllExperienceCards();
+      setExperienceView('all');
+      calculateTotal();
+    });
+  </script>
+</body>
+</html>
